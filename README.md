@@ -33,7 +33,7 @@ docker run -d \
   -e POSTGRES_PASSWORD=secret \
   -e POSTGRES_DB=test \
   -p 5432:5432 \
-  -v test_pddata:/var/lib/postgresql/data \
+  -v test_pgdata:/var/lib/postgresql/data \
   postgres:17-alpine
 ```
 
