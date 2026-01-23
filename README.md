@@ -4,7 +4,7 @@ Explore how to use the PostgreSQL on a Docker Container
 
 ## Commands
 
-### CLI
+### Docker Container
 
 1\. Pull the PostgreSQL Docker Image
 
@@ -81,26 +81,51 @@ docker stop test-postgres-container
 docker rm -f test-postgres-container
 ```
 
+### Docker Compose
+
+1\. run on background
+
+```sh
+docker compose up -d
+```
+
+2\. stop
+
+```sh
+docker compose down
+```
+
+#### pgAdmin server config
+
+Defined by `pgadmin_entrypoint.sh` and set as executable file ( `chmod +x pgadmin_entrypoint.sh` )
+
 ## Useful links
 
 - [PostgreSQL](https://www.postgresql.org/)
 
+- [pgAdmin](https://www.pgadmin.org/) - The Most Popular PostgreSQL Admin Tool
+
 - [Docker](https://www.docker.com/)
+  - [Install Docker Engine on Ubuntu | Docker Docs](https://docs.docker.com/engine/install/ubuntu/)
 
-- [Install Docker Engine on Ubuntu | Docker Docs](https://docs.docker.com/engine/install/ubuntu/)
+    ```sh
+    sudo apt install \
+      docker-ce docker-ce-cli \
+      containerd.io \
+      docker-buildx-plugin \
+      docker-compose-plugin
+    ```
 
-```sh
-sudo apt install \
-  docker-ce docker-ce-cli \
-  containerd.io \
-  docker-buildx-plugin \
-  docker-compose-plugin
-```
+  - [Use Docker Compose | Docker Docs](https://docs.docker.com/get-started/workshop/08_using_compose/)
+
+  - [Docker Compose | GeeksforGeeks](https://www.geeksforgeeks.org/devops/docker-compose/)
 
 - [postgres - Official Image | Docker Hub](https://hub.docker.com/_/postgres/)
 
 - [Getting Started with PostgreSQL on Docker | Postgres Guide](https://postgres.guide/docs/getting-started/)
 
 - [PostgreSQL in Docker: A Step-by-Step Guide for Beginners | DataCamp](https://www.datacamp.com/tutorial/postgresql-docker)
+
+- [How to create a docker-compose setup with PostgreSQL and pgAdmin4 | Hands On Programming](https://www.handsonprogramming.io/blog/2024/11/postgresql)
 
 - [[GitHub] matschik/docker-compose-postgres-pgadmin](https://github.com/matschik/docker-compose-postgres-pgadmin) - A Docker Compose setup for PostgreSQL and pgAdmin, ideal for development and testing environments.

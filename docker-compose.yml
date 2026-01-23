@@ -3,15 +3,44 @@ name: test-postgres
 services:
   database:
     image: postgres:17-alpine
+    hostname: postgreshost
     restart: always
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: secret
       POSTGRES_DB: test
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d test"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@domain.ext
+      - PGADMIN_DEFAULT_PASSWORD=secret
+      - POSTGRES_HOST=postgreshost
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=test
+      - PGADMIN_CONFIG_SERVER_MODE=False
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
+    ports:
+      - '5050:80'
+    depends_on:
+      database:
+        condition: service_healthy
+    user: root
+    volumes:
+      - ./pgadmin_entrypoint.sh:/entrypoint_custom.sh
+    entrypoint: /entrypoint_custom.sh
 
 volumes:
   pgdata:
