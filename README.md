@@ -120,6 +120,8 @@ Defined by `pgadmin_entrypoint.sh` and set as executable file ( `chmod +x pgadmi
 
   - [Docker Compose | GeeksforGeeks](https://www.geeksforgeeks.org/devops/docker-compose/)
 
+  - [Docker Compose Cheatsheet — Most useful commands with examples | by Rost Glukhov - Medium](https://medium.com/@rosgluk/docker-compose-cheatsheet-most-useful-commands-with-examples-4fbc3d2b5deb)
+
 - [postgres - Official Image | Docker Hub](https://hub.docker.com/_/postgres/)
 
 - [Getting Started with PostgreSQL on Docker | Postgres Guide](https://postgres.guide/docs/getting-started/)
