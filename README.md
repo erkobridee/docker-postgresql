@@ -130,6 +130,8 @@ Defined by `pgadmin_entrypoint.sh` and set as executable file ( `chmod +x pgadmi
 
 - [PostgreSQL in Docker: A Step-by-Step Guide for Beginners | DataCamp](https://www.datacamp.com/tutorial/postgresql-docker)
 
+- [Dump & Restore PostgreSQL database in a Docker | Peter's Notes](https://petersnotes.com/posts/dump--restore-postgresql-database-in-a-docker/)
+
 - [Visualizing your PostgreSQL databases with pgAdmin | Docker Docs](https://docs.docker.com/guides/pgadmin/)
 
 - [How to create a docker-compose setup with PostgreSQL and pgAdmin4 | Hands On Programming](https://www.handsonprogramming.io/blog/2024/11/postgresql)
